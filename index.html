@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Chopería</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍺</text></svg>">
+    <!-- <link rel="icon" href="images/logo.png" type="image/png"> -->
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- AOS CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-beer-mug-empty"></i>
+                <span>La Chopería</span>
+            </div>
+            <div class="nav-toggle" id="mobile-menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="#hero" class="nav-link">Inicio</a></li>
+                <li class="nav-item"><a href="#cervezas" class="nav-link">Nuestras Cervezas</a></li>
+                <li class="nav-item"><a href="#nosotros" class="nav-link">Nuestra Historia</a></li>
+                <li class="nav-item"><a href="#cta" class="nav-link">Encuéntranos</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section con Video de Fondo -->
+<section id="hero" class="hero">
+    <!-- Video de fondo -->
+    <div class="hero-video-bg">
+        <video autoplay muted loop playsinline id="hero-video">
+            <source src="images/fondo.mp4" type="video/mp4">
+        </video>
+        <div class="hero-video-overlay"></div>
+    </div>
+    
+    <div class="hero-container">
+        <div class="hero-content" data-aos="fade-right">
+            <h1 class="hero-title">Cerveza que sabe a <span class="highlight">honestidad</span></h1>
+            <p class="hero-subtitle">Tres recetas, tres historias, un solo objetivo: hacerte sonreír con cada sorbo 🍺</p>
+            <div class="hero-buttons">
+                <a href="#cervezas" class="btn btn-primary">Descubre Nuestras Cervezas</a>
+                <a href="#cta" class="btn btn-secondary">Encuéntranos</a>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Botón pausa/play -->
+    <button class="video-control" id="videoControl" aria-label="Pausar video">
+        <i class="fas fa-pause"></i>
+    </button>
+    
+    <div class="scroll-indicator">
+        <i class="fas fa-chevron-down"></i>
+    </div>
+</section> 
+
+    <!-- Cervezas Section -->
+    <section id="cervezas" class="cervezas">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Nuestras Tres Pasiones</h2>
+            <p class="section-subtitle" data-aos="fade-up" data-aos-delay="100">Cada cerveza es una historia contada en cada sorbo</p>
+            <div class="cervezas-grid">
+                <!-- Cerveza Rubia -->
+                <div class="cerveza-card rubia-card" data-aos="fade-up" data-aos-delay="200" data-cerveza="rubia">
+                    <div class="cerveza-img-wrapper">
+                        <img src="images/Rubia.png" alt="Cerveza Rubia" class="cerveza-img">
+                    </div>
+                    <div class="cerveza-info">
+                        <h3>La Rubia</h3>
+                        <p class="cerveza-desc">Ligera como una tarde de verano. Refrescante, fácil de tomar, perfecta para compartir con amigos después del laburo.</p>
+                        <div class="cerveza-stats">
+                            <span><strong>4.5%</strong> Alcohol</span>
+                            <span><strong>12 IBU</strong> Amargor</span>
+                        </div>
+                        <button class="btn-ver-mas" data-cerveza="rubia">Ver más <i class="fas fa-arrow-right"></i></button>
+                    </div>
+                </div>
+
+                <!-- Cerveza Roja -->
+                <div class="cerveza-card roja-card" data-aos="fade-up" data-aos-delay="300" data-cerveza="roja">
+                    <div class="cerveza-img-wrapper">
+                        <img src="images/Roja.png" alt="Cerveza Roja" class="cerveza-img">
+                    </div>
+                    <div class="cerveza-info">
+                        <h3>La Roja</h3>
+                        <p class="cerveza-desc">Equilibrada con carácter. Caramelos, un toque frutal y esa calidez que te abraza sin abrumar.</p>
+                        <div class="cerveza-stats">
+                            <span><strong>5.2%</strong> Alcohol</span>
+                            <span><strong>25 IBU</strong> Amargor</span>
+                        </div>
+                        <button class="btn-ver-mas" data-cerveza="roja">Ver más <i class="fas fa-arrow-right"></i></button>
+                    </div>
+                </div>
+
+                <!-- Cerveza Negra -->
+                <div class="cerveza-card negra-card" data-aos="fade-up" data-aos-delay="400" data-cerveza="negra">
+                    <div class="cerveza-img-wrapper">
+                        <img src="images/Negra.png" alt="Cerveza Negra" class="cerveza-img">
+                    </div>
+                    <div class="cerveza-info">
+                        <h3>La Negra</h3>
+                        <p class="cerveza-desc">Intensa, con cuerpo y esas notas tostadas que se quedan en la memoria. Para momentos que merecen ser recordados.</p>
+                        <div class="cerveza-stats">
+                            <span><strong>6.0%</strong> Alcohol</span>
+                            <span><strong>35 IBU</strong> Amargor</span>
+                        </div>
+                        <button class="btn-ver-mas" data-cerveza="negra">Ver más <i class="fas fa-arrow-right"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Nosotros Section -->
+    <section id="nosotros" class="nosotros">
+        <div class="container">
+            <div class="nosotros-content">
+                <div class="nosotros-text" data-aos="fade-right">
+                    <h2>De la olla a tu vaso</h2>
+                    <p>Empezamos en un garage con una olla, mucho entusiasmo y la convicción de que una buena cerveza une más que cualquier discurso.</p>
+                    <p>Estas tres cervezas son nuestro comienzo, pero también nuestra promesa: hacerlas con el mismo cariño que le pondrías a invitar a un amigo a casa.</p>
+                    <div class="nosotros-stats">
+                        <div class="stat">
+                            <span class="stat-number">3</span>
+                            <span class="stat-label">Cervezas</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">100%</span>
+                            <span class="stat-label">Artesanal</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">3</span>
+                            <span class="stat-label">Estilos únicos</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="nosotros-visual" data-aos="fade-left">
+                    <div class="brewing-animation">
+                        <i class="fas fa-fire"></i>
+                        <i class="fas fa-flask"></i>
+                        <i class="fas fa-beer-mug-empty"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Galería Section -->
+<section id="galeria" class="galeria">
+    <div class="container">
+        <h2 class="section-title" data-aos="fade-up">Galería de Momentos</h2>
+        <p class="section-subtitle" data-aos="fade-up" data-aos-delay="100">Más que cerveza, una experiencia</p>
+        
+        <div class="galeria-grid">
+            <div class="galeria-item" data-aos="fade-up" data-aos-delay="0">
+                <img src="images/Galeria/1.webp" alt="Experiencia La Chopería">
+                <div class="galeria-overlay">
+                    <i class="fas fa-search-plus"></i>
+                    <span>Ver más</span>
+                </div>
+            </div>
+            <div class="galeria-item" data-aos="fade-up" data-aos-delay="50">
+                <img src="images/Galeria/2.webp" alt="Experiencia La Chopería" >
+                <div class="galeria-overlay">
+                    <i class="fas fa-search-plus"></i>
+                    <span>Ver más</span>
+                </div>
+            </div>
+            <div class="galeria-item" data-aos="fade-up" data-aos-delay="100">
+                <img src="images/Galeria/3.webp" alt="Experiencia La Chopería">
+                <div class="galeria-overlay">
+                    <i class="fas fa-search-plus"></i>
+                    <span>Ver más</span>
+                </div>
+            </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- LIGHTBOX MODAL (al hacer clic en una foto) -->
+<div id="lightbox" class="lightbox">
+    <span class="lightbox-close">&times;</span>
+    <span class="lightbox-prev"><i class="fas fa-chevron-left"></i></span>
+    <span class="lightbox-next"><i class="fas fa-chevron-right"></i></span>
+    <img class="lightbox-img" id="lightbox-img" src="">
+    <div class="lightbox-caption" id="lightbox-caption"></div>
+</div>
+
+    <!-- CTA Section -->
+    <section id="cta" class="cta">
+        <div class="container">
+            <h2 data-aos="fade-up">¿Listo para probarlas?</h2>
+            <p data-aos="fade-up" data-aos-delay="100">Encuéntranos en los mejores bares de la ciudad o síguenos para estar al tanto de novedades</p>
+            <div class="cta-buttons" data-aos="fade-up" data-aos-delay="200">
+                <a href="https://maps.google.com"  target="_blank" class="btn btn-primary btn-large" class="btn btn-primary btn-large">Ver Puntos de Venta</a>
+                <a href="https://instagram.com"  target="_blank"  class="btn btn-primary btn-large">Síguenos en Instagram</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <i class="fas fa-beer-mug-empty"></i>
+                    <span>La Chopería</span>
+                </div>
+                <p>Hecho con <i class="fas fa-heart"></i> y mucha cerveza artesanal</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Botón flotante de WhatsApp -->
+    <a href="https://wa.me/573218228344?text=Hola 👋 quiero hacer un pedido de cerveza artesanal de La Chopería 🍻" 
+       class="whatsapp-float" target="_blank" rel="noopener noreferrer">
+        <i class="fab fa-whatsapp"></i>
+        <span class="whatsapp-tooltip">¿Dudas? ¡Escríbenos!</span>
+    </a>
+
+    <!-- MODAL DE CERVEZA -->
+    <div id="modal-cerveza" class="modal">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <div class="modal-body">
+                <div class="modal-img">
+                    <img src="" alt="Cerveza" id="modal-img">
+                </div>
+                <div class="modal-info">
+                    <h2 id="modal-title"></h2>
+                    <p id="modal-desc"></p>
+                    <div class="modal-stats">
+                        <div class="modal-stat">
+                            <i class="fas fa-tint"></i>
+                            <span id="modal-alcohol"></span>
+                        </div>
+                        <div class="modal-stat">
+                            <i class="fas fa-chart-line"></i>
+                            <span id="modal-ibu"></span>
+                        </div>
+                    </div>
+                    <div class="modal-maridaje">
+                        <h3><i class="fas fa-utensils"></i> Maridaje recomendado</h3>
+                        <p id="modal-maridaje"></p>
+                    </div>
+                    <div class="modal-temperatura">
+                        <h3><i class="fas fa-temperature-low"></i> Temperatura ideal</h3>
+                        <p id="modal-temperatura"></p>
+                    </div>
+                    <a href="https://wa.me/573218228344?text=Hola 👋 quiero hacer un pedido de cerveza artesanal de La Chopería 🍺" 
+                    class="btn btn-primary modal-wa" target="_blank">
+                    <i class="fab fa-whatsapp"></i> Consultar por WhatsApp
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

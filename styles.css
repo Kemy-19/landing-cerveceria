@@ -1,0 +1,278 @@
+/* ============================================
+   RESET Y VARIABLES GLOBALES
+   ============================================ */
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+    --gold:#D4AF37;
+    --gold-dark:#B8962E;
+    --gold-light:#E6C84F;
+    --dark:#2C1B12;
+    --red:#8B4513;
+    --light:#F5DEB3;
+    --white:#FAF9F6;
+    --text-dark:#2D1B14;
+    --text-light:#6B4E31;
+    --shadow:0 20px 40px rgba(0,0,0,0.1);
+    --shadow-sm:0 4px 12px rgba(0,0,0,0.05);
+    --transition:0.3s ease;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Poppins',sans-serif;line-height:1.6;color:var(--text-dark);overflow-x:hidden}
+.container{max-width:1200px;margin:0 auto;padding:0 24px}
+
+/* ============================================
+   NAVBAR MEJORADA
+   ============================================ */
+.navbar{position:fixed;top:0;width:100%;background:rgba(255,255,255,0.95);backdrop-filter:blur(10px);z-index:1000;padding:1rem 0;transition:var(--transition)}
+.navbar.scrolled{background:rgba(255,255,255,0.98);box-shadow:0 2px 20px rgba(0,0,0,0.1);padding:0.75rem 0}
+.nav-container{max-width:1200px;margin:0 auto;padding:0 24px;display:flex;justify-content:space-between;align-items:center}
+.nav-logo{display:flex;align-items:center;font-size:1.5rem;font-weight:700;color:var(--dark);text-decoration:none}
+.nav-logo i{margin-right:0.5rem;font-size:2rem;color:var(--gold);transition:var(--transition)}
+.nav-logo:hover i{transform:rotate(-5deg) scale(1.05)}
+.nav-toggle{display:none;flex-direction:column;cursor:pointer;background:transparent;border:none;padding:0.5rem}
+.nav-menu{display:flex;list-style:none;gap:2rem}
+.nav-link{color:var(--text-dark);text-decoration:none;font-weight:600;transition:var(--transition);position:relative}
+.nav-link::after{content:'';position:absolute;bottom:-5px;left:0;width:0;height:2px;background:linear-gradient(90deg,var(--gold),var(--gold-dark));transition:width var(--transition)}
+.nav-link:hover::after{width:100%}
+.nav-link:hover{color:var(--gold)}
+.bar{width:25px;height:3px;background:var(--dark);margin:3px 0;transition:var(--transition);border-radius:2px}
+.nav-toggle.active .bar:nth-child(1){transform:rotate(45deg) translate(5px,5px)}
+.nav-toggle.active .bar:nth-child(2){opacity:0}
+.nav-toggle.active .bar:nth-child(3){transform:rotate(-45deg) translate(7px,-6px)}
+
+/* ============================================
+   HERO SECTION CON VIDEO DE FONDO
+   ============================================ */
+.hero{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;padding-top:80px}
+
+/* Video de fondo */
+.hero-video-bg{position:absolute;top:0;left:0;width:100%;height:100%;z-index:0}
+.hero-video-bg video{width:100%;height:100%;object-fit:cover;object-position:center}
+.hero-video-overlay{position:absolute;top:0;left:0;width:100%;height:100%;background:linear-gradient(135deg,rgba(0,0,0,0.65) 0%,rgba(0,0,0,0.45) 100%);z-index:1}
+
+.hero-container{max-width:1200px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;position:relative;z-index:2}
+
+/* Texto blanco sobre fondo oscuro */
+.hero-content{color:white}
+.hero-title{font-size:clamp(2.5rem,5vw,4rem);font-weight:700;line-height:1.2;margin-bottom:1.5rem;color:white}
+.hero-title .highlight{background:linear-gradient(135deg,var(--gold),var(--gold-light));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-subtitle{font-size:1.2rem;color:rgba(255,255,255,0.9);margin-bottom:2rem}
+
+.hero-buttons{display:flex;gap:1rem;flex-wrap:wrap}
+.btn{padding:0.875rem 2rem;border-radius:50px;text-decoration:none;font-weight:600;transition:var(--transition);display:inline-flex;align-items:center;gap:0.5rem;border:none;cursor:pointer;font-family:inherit}
+.btn-primary{background:linear-gradient(135deg,var(--gold),var(--gold-dark));color:var(--dark);box-shadow:var(--shadow)}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 25px 50px rgba(212,175,55,0.4)}
+.btn-secondary{background:transparent;color:white;border:2px solid var(--gold)}
+.btn-secondary:hover{background:var(--gold);color:var(--dark);transform:translateY(-3px)}
+.btn-large{padding:1rem 2.5rem;font-size:1.1rem}
+
+/* Vasos animados */
+.hero-visual{position:relative;height:400px}
+.beer-float{position:relative;height:100%}
+.beer-glass{position:absolute;width:120px;height:200px;border-radius:20px 20px 60px 60px;bottom:0;box-shadow:var(--shadow);transition:var(--transition);cursor:pointer}
+.beer-glass:hover{transform:scale(1.05)}
+.rubia{background:linear-gradient(180deg,var(--light) 0%,#E8C19F 70%,transparent 100%);left:15%;animation:float 6s infinite}
+.negra{background:linear-gradient(180deg,var(--dark) 0%,#3D2B1F 70%,transparent 100%);right:15%;animation:float 7s infinite reverse}
+.roja{background:linear-gradient(180deg,var(--red) 0%,#A0522D 70%,transparent 100%);left:50%;transform:translateX(-50%);animation:float 5s infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-25px)}}
+
+/* Control del video */
+.video-control{position:absolute;bottom:100px;right:30px;background:rgba(0,0,0,0.6);border:none;width:45px;height:45px;border-radius:50%;color:white;cursor:pointer;z-index:10;transition:0.3s;backdrop-filter:blur(5px);display:flex;align-items:center;justify-content:center;font-size:1.2rem}
+.video-control:hover{background:var(--gold);transform:scale(1.1)}
+
+/* Scroll indicator */
+.scroll-indicator{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);color:white;font-size:1.5rem;animation:bounce 2s infinite;cursor:pointer;z-index:10}
+@keyframes bounce{0%,20%,50%,80%,100%{transform:translateX(-50%) translateY(0)}40%{transform:translateX(-50%) translateY(-12px)}60%{transform:translateX(-50%) translateY(-6px)}}
+
+/* Responsive */
+@media(max-width:992px){.hero-container{gap:2rem}}
+@media(max-width:768px){
+    .hero-container{grid-template-columns:1fr;text-align:center;gap:2rem}
+    .hero-buttons{justify-content:center}
+    .hero-visual{height:300px}
+    .video-control{bottom:80px;right:20px;width:40px;height:40px;font-size:1rem}
+}
+@media(max-width:480px){
+    .hero-container{padding:0 16px}
+    .hero-subtitle{font-size:1rem}
+    .beer-glass{width:80px;height:140px}
+}
+
+
+/* ============================================
+   CERVEZAS SECTION
+   ============================================ */
+.cervezas{padding:100px 0;background:white}
+.section-title{font-size:clamp(2rem,4vw,3rem);font-weight:700;text-align:center;margin-bottom:1rem;color:var(--dark)}
+.section-subtitle{font-size:1.2rem;color:var(--text-light);text-align:center;margin-bottom:3rem}
+.cervezas-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:2rem}
+.cerveza-card{display:flex;gap:1.5rem;padding:2rem;background:white;border-radius:20px;box-shadow:var(--shadow);transition:0.4s;position:relative;overflow:hidden;cursor:pointer}
+.cerveza-card:hover{transform:translateY(-8px);box-shadow:0 30px 60px rgba(0,0,0,0.15)}
+.cerveza-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--gold),var(--gold-dark));transform:scaleX(0);transition:0.3s}
+.cerveza-card:hover::before{transform:scaleX(1)}
+.cerveza-img-wrapper{flex-shrink:0;width:130px;height:260px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--gold),var(--gold-dark));border-radius:20px;padding:0;overflow:hidden}
+.cerveza-img{width:100%;height:100%;object-fit:cover;transition:var(--transition);filter:drop-shadow(0 10px 15px rgba(0,0,0,0.2))}
+.cerveza-card:hover .cerveza-img{transform:scale(1.08) rotate(3deg)}
+.cerveza-info{flex:1}
+.cerveza-info h3{font-size:1.8rem;margin-bottom:0.75rem;color:var(--dark);display:flex;align-items:center;gap:0.5rem}
+.cerveza-info h3::before{content:'🍺';font-size:1.5rem;opacity:0.7}
+.cerveza-desc{color:var(--text-light);margin-bottom:1rem;line-height:1.6}
+.cerveza-stats{display:flex;gap:1.5rem;margin-top:1rem;flex-wrap:wrap}
+.cerveza-stats span{color:var(--text-dark);font-size:0.9rem;background:#f5f5f5;padding:0.3rem 0.8rem;border-radius:20px;display:inline-flex;align-items:center;gap:0.3rem}
+.cerveza-stats strong{color:var(--gold);font-size:1rem}
+.btn-ver-mas{background:transparent;border:none;color:var(--gold);font-weight:600;cursor:pointer;padding:0.5rem 0;margin-top:1rem;font-size:0.9rem;transition:var(--transition);display:inline-flex;align-items:center;gap:0.5rem}
+.btn-ver-mas:hover{color:var(--gold-dark);gap:0.8rem}
+.btn-ver-mas i{font-size:0.8rem;transition:var(--transition)}
+/* ============================================
+   NOSOTROS SECTION
+   ============================================ */
+.nosotros{padding:100px 0;background:linear-gradient(135deg,#F8F6F1 0%,#EDE4D4 100%)}
+.nosotros-content{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+.nosotros-text h2{font-size:clamp(2rem,4vw,2.5rem);margin-bottom:1.5rem;color:var(--dark);position:relative;display:inline-block}
+.nosotros-text h2::after{content:'';position:absolute;bottom:-10px;left:0;width:60px;height:3px;background:linear-gradient(90deg,var(--gold),transparent)}
+.nosotros-text p{font-size:1.1rem;color:var(--text-light);margin-bottom:1.25rem;line-height:1.7}
+.nosotros-stats{display:flex;gap:2rem;margin-top:2rem}
+.stat{text-align:center}
+.stat-number{display:block;font-size:2.5rem;font-weight:700;color:var(--gold);line-height:1}
+.stat-label{font-size:0.9rem;color:var(--text-light)}
+.nosotros-visual{position:relative;height:300px;display:flex;align-items:center;justify-content:center}
+.brewing-animation{display:flex;gap:2rem;font-size:4rem}
+.brewing-animation i{color:var(--gold);animation:pulse 2s infinite}
+.brewing-animation i:nth-child(1){animation-delay:0s}
+.brewing-animation i:nth-child(2){animation-delay:0.3s}
+.brewing-animation i:nth-child(3){animation-delay:0.6s}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.1);opacity:0.7}}
+
+
+/* ============================================
+   GALERÍA DE FOTOS
+   ============================================ */
+.galeria{padding:100px 0;background:linear-gradient(135deg,#F8F6F1 0%,#EDE4D4 100%)}
+.galeria-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.galeria-item{position:relative;border-radius:20px;overflow:hidden;cursor:pointer;aspect-ratio:1/1}
+.galeria-item img{width:100%;height:100%;object-fit:cover;transition:transform 0.5s ease}
+.galeria-item:hover img{transform:scale(1.1)}
+.galeria-overlay{position:absolute;top:0;left:0;width:100%;height:100%;background:linear-gradient(135deg,rgba(212,175,55,0.9),rgba(184,150,46,0.9));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.5rem;opacity:0;transition:opacity 0.3s ease;color:white}
+.galeria-overlay i{font-size:2rem}
+.galeria-overlay span{font-size:0.9rem;font-weight:600}
+.galeria-item:hover .galeria-overlay{opacity:1}
+
+/* Lightbox */
+.lightbox{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.95);z-index:3000;align-items:center;justify-content:center;flex-direction:column}
+.lightbox.show{display:flex}
+.lightbox-img{max-width:90%;max-height:80%;object-fit:contain;border-radius:10px;box-shadow:0 10px 40px rgba(0,0,0,0.3)}
+.lightbox-caption{color:white;margin-top:1rem;font-size:1rem;text-align:center}
+.lightbox-close{position:absolute;top:20px;right:40px;font-size:3rem;color:white;cursor:pointer;transition:0.3s}
+.lightbox-close:hover{color:var(--gold);transform:rotate(90deg)}
+.lightbox-prev,.lightbox-next{position:absolute;top:50%;transform:translateY(-50%);font-size:3rem;color:white;cursor:pointer;transition:0.3s;padding:1rem;background:rgba(0,0,0,0.5);border-radius:50%;width:60px;height:60px;display:flex;align-items:center;justify-content:center}
+.lightbox-prev{left:20px}
+.lightbox-next{right:20px}
+.lightbox-prev:hover,.lightbox-next:hover{color:var(--gold);background:rgba(0,0,0,0.8);transform:translateY(-50%) scale(1.1)}
+
+@media(max-width:992px){
+    .galeria-grid{gap:1rem}
+}
+@media(max-width:768px){
+    .galeria-grid{grid-template-columns:repeat(2,1fr);gap:1rem}
+    .lightbox-prev,.lightbox-next{width:40px;height:40px;font-size:1.5rem}
+    .lightbox-close{top:10px;right:20px;font-size:2rem}
+}
+@media(max-width:480px){
+    .galeria-grid{grid-template-columns:1fr}
+}
+
+/* ============================================
+   CTA SECTION
+   ============================================ */
+.cta{padding:100px 0;background:linear-gradient(135deg,var(--dark),#1a0f0a);color:white;text-align:center;position:relative;overflow:hidden}
+.cta::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(212,175,55,0.1),transparent);transition:left 0.6s}
+.cta:hover::before{left:100%}
+.cta h2{font-size:clamp(2rem,5vw,3rem);margin-bottom:1rem}
+.cta p{font-size:1.2rem;margin-bottom:2.5rem;opacity:0.9}
+.cta-buttons{display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap}
+
+/* ============================================
+   FOOTER
+   ============================================ */
+.footer{background:var(--text-dark);color:white;padding:2rem 0;text-align:center}
+.footer-content{display:flex;flex-direction:column;align-items:center;gap:1rem}
+.footer-logo{display:flex;align-items:center;gap:0.5rem;font-size:1.5rem;font-weight:700}
+.footer-logo i{color:var(--gold)}
+.footer p i{color:var(--gold);margin:0 0.25rem;transition:var(--transition)}
+.footer p i:hover{transform:scale(1.2)}
+
+/* ============================================
+   WHATSAPP FLOTANTE MEJORADO
+   ============================================ */
+.whatsapp-float{position:fixed;bottom:30px;right:30px;background:#25D366;color:white;width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:2rem;box-shadow:0 5px 20px rgba(37,211,102,0.4);transition:all var(--transition);z-index:1000;text-decoration:none}
+.whatsapp-float:hover{transform:scale(1.1);background:#20b859;box-shadow:0 8px 25px rgba(37,211,102,0.5)}
+.whatsapp-tooltip{position:absolute;right:70px;background:#1a1a1a;color:white;padding:0.5rem 1rem;border-radius:50px;font-size:0.8rem;white-space:nowrap;opacity:0;visibility:hidden;transition:var(--transition);font-weight:500}
+.whatsapp-float:hover .whatsapp-tooltip{opacity:1;visibility:visible;transform:translateX(-5px)}
+
+/* ============================================
+   MODAL MEJORADO
+   ============================================ */
+.modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.85);backdrop-filter:blur(5px);z-index:2000;align-items:center;justify-content:center;opacity:0;transition:opacity var(--transition)}
+.modal.show{display:flex;opacity:1}
+.modal-content{background:white;max-width:900px;width:90%;border-radius:30px;position:relative;overflow:hidden;animation:modalFadeIn 0.4s ease}
+@keyframes modalFadeIn{from{opacity:0;transform:translateY(-30px)}to{opacity:1;transform:translateY(0)}}
+.modal-close{position:absolute;top:20px;right:25px;font-size:2rem;cursor:pointer;color:var(--text-dark);transition:var(--transition);z-index:10;width:40px;height:40px;display:flex;align-items:center;justify-content:center;background:white;border-radius:50%;box-shadow:var(--shadow-sm)}
+.modal-close:hover{color:var(--gold);transform:rotate(90deg)}
+.modal-body{display:grid;grid-template-columns:1fr 1fr;gap:2rem;padding:2rem}
+.modal-img{background:linear-gradient(135deg,#f8f6f1,#ede4d4);border-radius:20px;display:flex;align-items:center;justify-content:center;padding:2rem}
+.modal-img img{width:100%;max-width:250px;height:auto;filter:drop-shadow(0 10px 20px rgba(0,0,0,0.2))}
+.modal-info h2{font-size:2rem;color:var(--dark);margin-bottom:1rem}
+.modal-info p{color:var(--text-light);line-height:1.7;margin-bottom:1.5rem}
+.modal-stats{display:flex;gap:2rem;margin-bottom:1.5rem}
+.modal-stat{background:#f5f5f5;padding:0.5rem 1rem;border-radius:50px;display:flex;align-items:center;gap:0.5rem}
+.modal-stat i{color:var(--gold)}
+.modal-maridaje,.modal-temperatura{margin-bottom:1.5rem}
+.modal-maridaje h3,.modal-temperatura h3{font-size:1rem;margin-bottom:0.5rem;color:var(--dark);display:flex;align-items:center;gap:0.5rem}
+.modal-maridaje h3 i,.modal-temperatura h3 i{color:var(--gold)}
+.modal-wa{display:inline-flex;align-items:center;justify-content:center;gap:0.5rem;margin-top:1rem}
+
+/* ============================================
+   RESPONSIVE DESIGN OPTIMIZADO
+   ============================================ */
+@media(max-width:992px){
+    .hero-container{gap:2rem}
+    .nosotros-content{gap:2rem}
+}
+@media(max-width:768px){
+    .nav-toggle{display:flex}
+    .nav-menu{position:fixed;left:-100%;top:70px;flex-direction:column;background:white;width:100%;text-align:center;transition:var(--transition);padding:2rem 0;gap:1.5rem;box-shadow:var(--shadow);z-index:999}
+    .nav-menu.active{left:0}
+    .hero-container{grid-template-columns:1fr;text-align:center;gap:2rem}
+    .hero-buttons{justify-content:center}
+    .hero-visual{height:300px}
+    .cervezas-grid{grid-template-columns:1fr}
+    .cerveza-card{flex-direction:column;align-items:center;text-align:center}
+    .cerveza-img-wrapper{width:180px;height:280px}
+    .cerveza-stats{justify-content:center}
+    .nosotros-content{grid-template-columns:1fr;text-align:center}
+    .nosotros-text h2::after{left:50%;transform:translateX(-50%)}
+    .nosotros-stats{justify-content:center}
+    .cta-buttons{flex-direction:column;align-items:center}
+    .section-title{font-size:2rem}
+    .modal-body{grid-template-columns:1fr;text-align:center}
+    .modal-stats{justify-content:center}
+    .whatsapp-float{width:50px;height:50px;font-size:1.5rem;bottom:20px;right:20px}
+    .whatsapp-tooltip{display:none}
+}
+@media(max-width:480px){
+    .container{padding:0 16px}
+    .cerveza-card{padding:1.5rem}
+    .btn{padding:0.75rem 1.25rem}
+    .hero-subtitle{font-size:1rem}
+    .beer-glass{width:80px;height:140px}
+    .brewing-animation{gap:1rem;font-size:3rem}
+    .modal-body{padding:1.5rem}
+    .modal-info h2{font-size:1.5rem}
+}
+
+/* ============================================
+   ANIMACIONES Y UTILIDADES
+   ============================================ */
+@keyframes fadeInUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+.fade-in-up{animation:fadeInUp 0.8s ease-out forwards}
+@media(prefers-reduced-motion:reduce){*{animation-duration:0.01ms!important;transition-duration:0.01ms!important}}
